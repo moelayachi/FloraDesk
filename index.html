@@ -1,16 +1,397 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>FloraDesk</title>
-    <link href="./src/css/output.css" rel="stylesheet">
-</head>
-<body>
- <header>
-    <div>
-       
-    </div>
- </header>
-</body>
+    <link href="./src/css/output.css" rel="stylesheet" />
+  </head>
+  <body class="bg-green-50 text-gray-800">
+    <header class="shadow-lg h-20 border-b border-green-700">
+      <section class="flex justify-between px-5 py-3">
+        <div class="w-40">
+          <img src="assets/images/FloraDesk-Logo.png" alt="FloraDesk" />
+        </div>
+        <div class="flex items-center">
+          <nav class="flex items-center gap-5">
+            <a href="#stats">Statistiques</a>
+            <a href="#meteo">Météo</a>
+            <a href="#inventaire">Inventaire</a>
+            <button
+              id="ajouter-btn"
+              type="button"
+              class="bg-green-700 hover:bg-green-800 text-white rounded-lg px-4 py-1.5"
+            >
+              Ajouter
+            </button>
+          </nav>
+        </div>
+      </section>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 py-8 space-y-12">
+      <section id="stats" class="scroll-mt-24">
+        <h2 id="stats-title" class="text-2xl font-bold text-green-800 mb-4">
+          Statistiques
+        </h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <article
+            class="bg-white rounded-xl shadow p-5 border border-green-600"
+          >
+            <p class="text-sm text-gray-500">Références</p>
+            <p id="kpi-refs" class="text-3xl font-bold">0</p>
+          </article>
+          <article
+            class="bg-white rounded-xl shadow p-5 border border-green-600"
+          >
+            <p class="text-sm text-gray-500">Quantité totale</p>
+            <p id="kpi-qty" class="text-3xl font-bold">0</p>
+          </article>
+          <article
+            class="bg-white rounded-xl shadow p-5 border border-green-600"
+          >
+            <p class="text-sm text-gray-500">Valeur du stock</p>
+            <p class="text-3xl font-bold"><span id="kpi-value">0</span> DH</p>
+          </article>
+          <article
+            class="bg-white rounded-xl shadow p-5 border border-green-600"
+          >
+            <p class="text-sm text-gray-500">Stock critique</p>
+            <p class="text-3xl font-bold"><span id="kpi-critical">0</span></p>
+          </article>
+        </div>
+      </section>
+
+      <section id="meteo">
+        <h2 id="meteo-title" class="text-2xl font-bold text-green-800 mb-4">
+          Météo de la pépinière
+        </h2>
+        <div class="bg-white rounded-xl shadow p-5">
+          <form
+            id="weather-form"
+            class="flex flex-col sm:flex-row gap-3"
+            novalidate
+          >
+            <label for="city-select" class="sr-only">Choisir une ville</label>
+            <select id="city-select" class="border rounded-lg px-3 py-2 flex-1">
+              <option value="">-- Choisir une ville --</option>
+              <option>Rabat</option>
+              <option>Youssoufia</option>
+              <option>Nador</option>
+              <option>Safi</option>
+              <option>Casablanca</option>
+              <option>Agadir</option>
+              <option>Marrakech</option>
+              <option>Meknès</option>
+            </select>
+            <button
+              type="submit"
+              class="bg-green-700 hover:bg-green-800 text-white rounded-lg px-5 py-2"
+            >
+              Voir la météo
+            </button>
+          </form>
+
+          <!-- États : loader / erreur / résultat -->
+          <div
+            id="weather-loader"
+            class="hidden mt-4 flex items-center gap-3 text-green-700"
+            role="status"
+          >
+            <span
+              class="w-5 h-5 border-4 border-green-200 border-t-green-700 rounded-full animate-spin"
+            ></span>
+            Chargement de la météo...
+          </div>
+          <p
+            id="weather-error"
+            class="hidden mt-4 bg-red-100 text-red-700 rounded-lg px-4 py-2"
+            role="alert"
+          ></p>
+          <div
+            id="weather-result"
+            class="hidden mt-4 grid grid-cols-1 sm:grid-cols-4 gap-4"
+          >
+            <div class="bg-green-50 rounded-lg p-4">
+              <p class="text-sm text-gray-500">Ville</p>
+              <p id="w-city" class="text-xl font-semibold"></p>
+            </div>
+            <div class="bg-green-50 rounded-lg p-4">
+              <p class="text-sm text-gray-500">Température</p>
+              <p id="w-temp" class="text-xl font-semibold"></p>
+            </div>
+            <div class="bg-green-50 rounded-lg p-4">
+              <p class="text-sm text-gray-500">Vent / Précipitations</p>
+              <p id="w-wind" class="text-xl font-semibold"></p>
+            </div>
+            <div class="bg-amber-50 rounded-lg p-4">
+              <p class="text-sm text-gray-500">Conseil d'entretien</p>
+              <p id="w-advice" class="font-medium"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div id="form-container" class="hidden bg-white rounded-xl shadow p-6">
+        <form id="plant-form" novalidate>
+            <h2 class="text-2xl font-bold text-green-800 mb-4">Ajouter une plante</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <!-- Nom commun -->
+            <div>
+              <label for="plant-name" class="block text-sm font-medium mb-1">
+                Nom commun 
+              </label>
+              <input
+                type="text"
+                id="plant-name"
+                name="name"
+                placeholder="Ex : Monstera"
+                required
+                class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-600"
+              />
+              <p id="name-error" class="hidden text-sm text-red-600 mt-1"></p>
+            </div>
+
+            <!-- Nom scientifique -->
+            <div>
+              <label
+                for="plant-scientific"
+                class="block text-sm font-medium mb-1"
+              >
+                Nom scientifique
+              </label>
+              <input
+                type="text"
+                id="plant-scientific"
+                name="scientificName"
+                placeholder="Ex : Monstera deliciosa"
+                class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-600"
+              />
+            </div>
+
+            <!-- Catégorie -->
+            <div>
+              <label
+                for="plant-category"
+                class="block text-sm font-medium mb-1"
+              >
+                Catégorie
+              </label>
+              <select
+                id="plant-category"
+                name="category"
+                required
+                class="w-full border border-gray-300 rounded-lg px-3 py-2"
+              >
+                <option value="">-- Choisir une catégorie --</option>
+                <option value="Plante d'intérieur">Plante d'intérieur</option>
+                <option value="Aromatique">Aromatique</option>
+                <option value="Arbre fruitier">Arbre fruitier</option>
+                <option value="Succulente">Succulente</option>
+              </select>
+              <p
+                id="category-error"
+                class="hidden text-sm text-red-600 mt-1"
+              ></p>
+            </div>
+
+            <!-- Exposition -->
+            <div>
+              <label
+                for="plant-exposure"
+                class="block text-sm font-medium mb-1"
+              >
+                Exposition 
+              </label>
+              <select
+                id="plant-exposure"
+                name="exposure"
+                required
+                class="w-full border border-gray-300 rounded-lg px-3 py-2"
+              >
+                <option value="">-- Choisir une exposition --</option>
+                <option value="Soleil direct">Soleil direct</option>
+                <option value="Mi-ombre">Mi-ombre</option>
+                <option value="Ombre">Ombre</option>
+              </select>
+              <p
+                id="exposure-error"
+                class="hidden text-sm text-red-600 mt-1"
+              ></p>
+            </div>
+
+            <!-- Quantité -->
+            <div>
+              <label
+                for="plant-quantity"
+                class="block text-sm font-medium mb-1"
+              >
+                Quantité en stock 
+              </label>
+              <input
+                type="number"
+                id="plant-quantity"
+                name="quantity"
+                min="0"
+                step="1"
+                placeholder="Ex : 20"
+                required
+                class="w-full border border-gray-300 rounded-lg px-3 py-2"
+              />
+              <p
+                id="quantity-error"
+                class="hidden text-sm text-red-600 mt-1"
+              ></p>
+            </div>
+
+            <!-- Prix -->
+            <div>
+              <label for="plant-price" class="block text-sm font-medium mb-1">
+                Prix unitaire (DH) *
+              </label>
+              <input
+                type="number"
+                id="plant-price"
+                name="price"
+                min="0.01"
+                step="0.01"
+                placeholder="Ex : 45.00"
+                required
+                class="w-full border border-gray-300 rounded-lg px-3 py-2"
+              />
+              <p id="price-error" class="hidden text-sm text-red-600 mt-1"></p>
+            </div>
+
+            <!-- URL image -->
+            <div class="sm:col-span-2">
+              <label for="plant-image" class="block text-sm font-medium mb-1">
+                URL de l'image (optionnel)
+              </label>
+              <input
+                type="url"
+                id="plant-image"
+                name="image"
+                placeholder="https://example.com/plant.jpg"
+                class="w-full border border-gray-300 rounded-lg px-3 py-2"
+              />
+              <p id="image-error" class="hidden text-sm text-red-600 mt-1"></p>
+            </div>
+          </div>
+
+          <!-- Message de feedback -->
+          <p
+            id="form-message"
+            class="hidden mt-4 rounded-lg px-4 py-2"
+            role="status"
+            aria-live="polite"
+          ></p>
+
+          <!-- Actions -->
+          <div class="flex flex-wrap gap-3 mt-6">
+            <button
+              type="submit"
+              id="submit-plant-btn"
+              class="bg-green-700 hover:bg-green-800 text-white rounded-lg px-5 py-2"
+            >
+              Ajouter la plante
+            </button>
+
+            <button
+              type="button"
+              id="annuler-form"
+              class="bg-gray-200 hover:bg-gray-300 text-gray-800 rounded-lg px-5 py-2"
+            >
+              Annuler
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- ===== INVENTAIRE ===== -->
+      <section id="inventaire" aria-labelledby="inv-title" class="scroll-mt-24">
+        <h2 id="inv-title" class="text-2xl font-bold text-green-800 mb-4">
+          Inventaire
+        </h2>
+
+        <!-- Recherche / filtre / tri -->
+        <div
+          class="bg-white rounded-xl shadow p-4 mb-6 grid grid-cols-1 md:grid-cols-3 gap-3"
+        >
+          <div>
+            <label for="search" class="block text-sm text-gray-600 mb-1"
+              >Recherche</label
+            >
+            <input
+              id="search"
+              type="search"
+              placeholder="Nom commun ou scientifique..."
+              class="w-full border rounded-lg px-3 py-2"
+            />
+          </div>
+          <div>
+            <label
+              for="filter-category"
+              class="block text-sm text-gray-600 mb-1"
+              >Catégorie</label
+            >
+            <select
+              id="filter-category"
+              class="w-full border rounded-lg px-3 py-2"
+            >
+              <option value="">Toutes</option>
+              <option>Plante d'intérieur</option>
+              <option>Aromatique</option>
+              <option>Arbre fruitier</option>
+              <option>Succulente</option>
+            </select>
+          </div>
+          <div>
+            <label for="sort" class="block text-sm text-gray-600 mb-1"
+              >Trier par</label
+            >
+            <select id="sort" class="w-full border rounded-lg px-3 py-2">
+              <option value="">-- Aucun tri --</option>
+              <option value="name-asc">Nom (A-Z)</option>
+              <option value="name-desc">Nom (Z-A)</option>
+              <option value="price-asc">Prix croissant</option>
+              <option value="price-desc">Prix décroissant</option>
+              <option value="qty-asc">Quantité croissante</option>
+              <option value="qty-desc">Quantité décroissante</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="inv-loader" class="hidden text-green-700" role="status">
+          Chargement de l'inventaire...
+        </div>
+        <p
+          id="inv-error"
+          class="hidden bg-red-100 text-red-700 rounded-lg px-4 py-2"
+          role="alert"
+        ></p>
+
+        <!-- Grille de cartes (remplie par JS, chaque carte a l'id plant-<id>) -->
+        <div
+          id="plants-grid"
+          class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"
+        ></div>
+
+        <div
+          id="empty-state"
+          class="hidden text-center bg-white rounded-xl shadow p-10"
+        >
+          <p class="text-lg font-semibold">Aucune plante trouvée</p>
+          <p class="text-gray-500">
+            Modifiez votre recherche ou ajoutez une nouvelle plante.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="bg-green-900 text-green-100 text-center py-4 text-sm">
+      © 2026 FloraDesk — Gestion de pépinière
+    </footer>
+
+    <script type="module" src="./src/js/main.js"></script>
+  </body>
 </html>
