@@ -624,6 +624,9 @@
     }
   }
   @media (width >= 64rem) {
+    .lg\:w-40 {
+      width: calc(var(--spacing) * 40);
+    }
     .lg\:grid-cols-3 {
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }
