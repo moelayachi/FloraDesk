@@ -52,11 +52,11 @@
             <p class="text-sm text-gray-500">Valeur du stock</p>
             <p class="text-3xl font-bold"><span id="kpi-value">0</span> DH</p>
           </article>
-          <article
-            class="bg-white rounded-xl shadow p-5 border border-red-600"
-          >
+          <article class="bg-white rounded-xl shadow p-5 border border-red-600">
             <p class="text-sm text-gray-500">Stock critique</p>
-            <p class="text-3xl font-bold text-red-700"><span id="kpi-critical">0</span></p>
+            <p class="text-3xl font-bold text-red-700">
+              <span id="kpi-critical">0</span>
+            </p>
           </article>
         </div>
       </section>
@@ -133,12 +133,13 @@
 
       <div id="form-container" class="hidden bg-white rounded-xl shadow p-6">
         <form id="plant-form" novalidate>
-            <h2 class="text-2xl font-bold text-green-800 mb-4">Ajouter une plante</h2>
+          <h2 class="text-2xl font-bold text-green-800 mb-4">
+            Ajouter une plante
+          </h2>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-           
             <div>
               <label for="plant-name" class="block text-sm font-medium mb-1">
-                Nom commun 
+                Nom commun *
               </label>
               <input
                 type="text"
@@ -148,7 +149,10 @@
                 required
                 class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-600"
               />
-              <p id="name-error" class="hidden text-sm text-red-600 mt-1"></p>
+              <p id="name-error" class="hidden text-sm text-red-600 mt-1">
+                Le nom doit contenir entre 2 et 40 lettres, sans chiffres ni
+                caractères spéciaux
+              </p>
             </div>
 
             <div>
@@ -172,7 +176,7 @@
                 for="plant-category"
                 class="block text-sm font-medium mb-1"
               >
-                Catégorie
+                Catégorie *
               </label>
               <select
                 id="plant-category"
@@ -186,10 +190,9 @@
                 <option value="Arbre fruitier">Arbre fruitier</option>
                 <option value="Succulente">Succulente</option>
               </select>
-              <p
-                id="category-error"
-                class="hidden text-sm text-red-600 mt-1"
-              ></p>
+              <p id="category-error" class="hidden text-sm text-red-600 mt-1">
+                Choisir une catégorie
+              </p>
             </div>
 
             <div>
@@ -197,7 +200,7 @@
                 for="plant-exposure"
                 class="block text-sm font-medium mb-1"
               >
-                Exposition 
+                Exposition *
               </label>
               <select
                 id="plant-exposure"
@@ -210,10 +213,9 @@
                 <option value="Mi-ombre">Mi-ombre</option>
                 <option value="Ombre">Ombre</option>
               </select>
-              <p
-                id="exposure-error"
-                class="hidden text-sm text-red-600 mt-1"
-              ></p>
+              <p id="exposure-error" class="hidden text-sm text-red-600 mt-1">
+                Choisir une exposition
+              </p>
             </div>
 
             <div>
@@ -221,7 +223,7 @@
                 for="plant-quantity"
                 class="block text-sm font-medium mb-1"
               >
-                Quantité en stock 
+                Quantité en stock *
               </label>
               <input
                 type="number"
@@ -239,7 +241,6 @@
               ></p>
             </div>
 
-            <!-- Prix -->
             <div>
               <label for="plant-price" class="block text-sm font-medium mb-1">
                 Prix unitaire (DH) *
@@ -254,10 +255,11 @@
                 required
                 class="w-full border border-gray-300 rounded-lg px-3 py-2"
               />
-              <p id="price-error" class="hidden text-sm text-red-600 mt-1"></p>
+              <p id="price-error" class="hidden text-sm text-red-600 mt-1">
+                Nombre positif, 2 décimales max (ex. 45.50).
+              </p>
             </div>
 
-            <!-- URL image -->
             <div class="sm:col-span-2">
               <label for="plant-image" class="block text-sm font-medium mb-1">
                 URL de l'image (optionnel)
@@ -365,7 +367,6 @@
           role="alert"
         ></p>
 
-        
         <div
           id="plants-Container"
           class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"
@@ -388,5 +389,7 @@
     </footer>
 
     <script type="module" src="./src/js/main.js"></script>
+    <script type="module" src="./src/js/plants/plantValidation.js"></script>
+    <script  type="module" src="src/js/Inventory/State.js"></script>
   </body>
 </html>
