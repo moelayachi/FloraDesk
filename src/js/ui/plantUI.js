@@ -1,3 +1,6 @@
+import { updateDashboard } from "./dashboardUI.js";
+import { setPlants, getPlants } from "../Inventory/State.js";
+
 const plantsGrid = document.getElementById("plants-Container");
 
 export function createPlantCard(plant, plants) {
@@ -66,9 +69,17 @@ export function renderPlants(plants) {
 
 export function removePlant(plants, plantId) {
   const remove = plants.findIndex((plant) => plant.id === plantId);
-  if (remove !== -1) {
-    plants.splice(remove, 1);
+  if (window.confirm("are you sure!")) {
+    if (remove !== -1) {
+        plants.splice(remove, 1);
+        const updatedPlants = [...getPlants()];
+        setPlants(updatedPlants);
+        updateDashboard(updatedPlants);
+        renderPlants(updatedPlants);
+    }
   }
+  return;
+  
 }
 export function editPlant (plants, plantId){
     const edit = plants.findIndex(plant => plant.id == plantId)

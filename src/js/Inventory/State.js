@@ -1,7 +1,8 @@
 let plants = [];
 
-export function setPlants (newarr){
-    plants = [...newarr];
+export function setPlants (newArr){
+    plants = [...newArr];
+   return plants
 }
 
 export function getPlants (){
