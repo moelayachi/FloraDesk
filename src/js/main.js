@@ -4,6 +4,7 @@ import { renderPlants } from "./ui/plantUI.js";
 import { setPlants } from "./Inventory/State.js";
 import { filterPlant } from "./plants/plantFilters.js";
 /* import { cityApi } from "./weather/weatherApi.js"; */
+import "./ui/weatherUI.js"
 
 
 
