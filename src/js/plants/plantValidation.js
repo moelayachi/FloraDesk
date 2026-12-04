@@ -15,6 +15,7 @@ const quantityError = document.getElementById("quantity-error");
 const price = document.getElementById("plant-price");
 const priceError = document.getElementById("price-error");
 const url = document.getElementById("plant-image");
+const urlError = document.getElementById("image-error");
 const ajouter = document.getElementById("ajouter-btn");
 const annuler = document.getElementById("annuler-form");
 export const formAjouter = document.getElementById("form-container");
@@ -23,7 +24,7 @@ const plantForm = document.getElementById("plant-form");
 const nameRegex = /^[A-Za-z\s']{2,50}$/;
 const priceRegex = /^\d+(\.\d{1,2})?$/;
 const quantityRegex = /^\d+$/;
-/* const urlRegex =  */
+const urlRegex = /^https?:\/\/\S+$/i;
 ajouter.addEventListener("click", () => {
   formAjouter.classList.remove("hidden");
   plantForm.reset();
@@ -67,6 +68,17 @@ formAjouter.addEventListener("submit", (e) => {
   } else {
     quantityError.classList.add("hidden");
   }
+
+  const isValideImage = urlRegex.test(url.value) || url.value === ""
+  if (!isValideImage) {
+    urlError.classList.remove("hidden");
+    
+    validation = false;
+  } else {
+    urlError.classList.add("hidden");
+    console.log("out")
+  }
+
   if (!validation) return;
   const currrentInventory = getPlants();
   if (editCard === null) {
@@ -99,7 +111,7 @@ formAjouter.addEventListener("submit", (e) => {
       price: Number(price.value),
       image: url.value,
     });
-    editCard = null
+    editCard = null;
   }
   setPlants(currrentInventory);
   updateDashboard(currrentInventory);
@@ -113,7 +125,7 @@ plantsGrid.addEventListener("click", (e) => {
   if (!editBtn) return;
 
   document.getElementById("form-container").classList.remove("hidden");
- 
+
   const plantId = editBtn.id;
   const plant = plants.find((element) => element.id === plantId);
   editCard = plant ? plant.id : null;
