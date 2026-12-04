@@ -67,7 +67,7 @@ export function renderPlants(plants) {
     const card = createPlantCard(plant, plants);
     plantsGrid.appendChild(card);
 });
-updateDashboard(plants)
+
 }
 
 export function removePlant(plants, plantId) {
@@ -75,10 +75,7 @@ export function removePlant(plants, plantId) {
   if (window.confirm("are you sure!")) {
     if (remove !== -1) {
         plants.splice(remove, 1);
-        const updatedPlants = [...getPlants()];
-        setPlants(updatedPlants);
-        updateDashboard(updatedPlants);
-        renderPlants(updatedPlants);
+        updateDashboard(plants);
     }
   }
   
