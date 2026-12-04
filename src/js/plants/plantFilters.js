@@ -58,22 +58,3 @@ export function filterPlant() {
 searchIput.addEventListener("input", filterPlant);
 categoryFilter.addEventListener("change", filterPlant);
 tirerPar.addEventListener("change", filterPlant);
-
-/* export function search() {
-  searchIput.addEventListener("input", () => {
-    const plants = getPlants();
-    const searchFilter = searchIput.value.trim().toLowerCase();
-
-    const searchFind = plants.filter((plant) => {
-      const findNames = (plant.name || "").toLowerCase();
-      const findScientificNames = (plant.scientificName || "").toLowerCase();
-
-      return (
-        findNames.includes(searchFilter) ||
-        findScientificNames.includes(searchFilter)
-      );
-    });
-    renderPlants(searchFind);
-  });
-}
- */
