@@ -4,7 +4,7 @@ import { renderPlants } from "../ui/plantUI.js";
 const searchIput = document.getElementById("search");
 
 export function search() {
-  search.addEventListener("input", () => {
+  searchIput.addEventListener("input", () => {
     const plants = getPlants();
     const searchFilter = searchIput.value.trim().toLowerCase();
 
