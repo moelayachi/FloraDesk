@@ -1,7 +1,7 @@
 import { updateDashboard } from "./dashboardUI.js";
 import { setPlants, getPlants } from "../Inventory/State.js";
 
-const plantsGrid = document.getElementById("plants-Container");
+export const plantsGrid = document.getElementById("plants-Container");
 
 export function createPlantCard(plant, plants) {
   const card = document.createElement("article");
@@ -42,8 +42,9 @@ export function createPlantCard(plant, plants) {
   const editBtn = document.createElement("button");
   editBtn.textContent = "Edit";
   editBtn.type = "button";
-  editBtn.className = "bg-green-700 text-white px-3 py-2 rounded-lg";
-
+  editBtn.className = "edit bg-green-700 text-white px-3 py-2 rounded-lg";
+  editBtn.id = `${plant.id}`
+  
   card.append(
     plantImage,
     plantName,
@@ -59,12 +60,14 @@ export function createPlantCard(plant, plants) {
   return card;
 }
 
+
 export function renderPlants(plants) {
   plantsGrid.replaceChildren();
   plants.forEach((plant) => {
     const card = createPlantCard(plant, plants);
     plantsGrid.appendChild(card);
-  });
+});
+updateDashboard(plants)
 }
 
 export function removePlant(plants, plantId) {
@@ -78,12 +81,13 @@ export function removePlant(plants, plantId) {
         renderPlants(updatedPlants);
     }
   }
+  
+  
   return;
   
 }
 export function editPlant (plants, plantId){
-    const edit = plants.findIndex(plant => plant.id == plantId)
-if (edit !== -1){
+  if (edit !== -1){
 const plant = plants[edit]
 }
 }
