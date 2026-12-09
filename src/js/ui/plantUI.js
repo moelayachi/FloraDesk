@@ -1,5 +1,4 @@
 import { updateDashboard } from "./dashboardUI.js";
-import { setPlants, getPlants } from "../Inventory/State.js";
 
 export const plantsGrid = document.getElementById("plants-Container");
 
@@ -80,4 +79,3 @@ export function removePlant(plants, plantId) {
   }
   return;
 }
-
