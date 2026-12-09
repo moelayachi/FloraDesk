@@ -5,7 +5,7 @@ export const plantsGrid = document.getElementById("plants-Container");
 
 export function createPlantCard(plant, plants) {
   const card = document.createElement("article");
-  card.className = "bg-white rounded-xl shadow p-4 border border-green-100";
+  card.className = "cardArticle bg-white rounded-xl shadow p-4 border border-green-100";
   const plantImage = document.createElement("img");
   plantImage.className = "w-full h-40 object-cover rounded-lg mb-3";
   plantImage.src = plant.image;
@@ -19,6 +19,7 @@ export function createPlantCard(plant, plants) {
   const plantQuantity = document.createElement("p");
   plantQuantity.textContent = plant.quantity;
   const plantPrice = document.createElement("p");
+  plantPrice.classList = "priceBtn"
   plantPrice.textContent = `${plant.price} DH`;
   const plantExposition = document.createElement("p");
   plantExposition.textContent = plant.exposition;
@@ -44,7 +45,7 @@ export function createPlantCard(plant, plants) {
   editBtn.type = "button";
   editBtn.className = "edit bg-green-700 text-white px-3 py-2 rounded-lg";
   editBtn.id = `${plant.id}`
-  
+
   card.append(
     plantImage,
     plantName,
@@ -59,7 +60,6 @@ export function createPlantCard(plant, plants) {
   );
   return card;
 }
-
 
 export function renderPlants(plants) {
   plantsGrid.replaceChildren();
@@ -78,13 +78,6 @@ export function removePlant(plants, plantId) {
         updateDashboard(plants);
     }
   }
-  
-  
   return;
-  
 }
-export function editPlant (plants, plantId){
-  if (edit !== -1){
-const plant = plants[edit]
-}
-}
+

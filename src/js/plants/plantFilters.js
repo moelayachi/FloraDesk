@@ -43,8 +43,6 @@ export function filterPlant() {
     case "qty-décroissant":
       filterArray.sort((a, b) => b.quantity - a.quantity);
       break;
-    default:
-      break;
   }
 
   if (filterArray.length === 0) {
