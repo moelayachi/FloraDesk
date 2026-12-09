@@ -9,7 +9,7 @@
     <header class="shadow-lg border-b border-green-700">
       <section class="flex flex-col items-center px-5 py-3">
         <div class="w-40">
-          <img src="assets/images/FloraDesk-Logo.png" alt="FloraDesk" />
+         <h1 class="text-3xl text-bold">FloraDesk</h1>
         </div>
         <div class="flex items-center">
           <nav class="flex items-center gap-5">
@@ -69,7 +69,6 @@
           <form
             id="weather-form"
             class="flex flex-col sm:flex-row gap-3"
-            novalidate
           >
             <label for="city-select" class="sr-only">Choisir une ville</label>
             <select id="city-select" class="border rounded-lg px-3 py-2 flex-1">
@@ -80,7 +79,7 @@
               <option>Safi</option>
               <option>Casablanca</option>
               <option>Agadir</option>
-              <option>Marrakech</option>
+              <option>berkan</option>
               <option>Meknès</option>
             </select>
             <button
@@ -90,16 +89,12 @@
               Voir la météo
             </button>
           </form>
-
-          <!-- États : loader / erreur / résultat -->
+          
           <div
             id="weather-loader"
             class="hidden mt-4 flex items-center gap-3 text-green-700"
             role="status"
           >
-            <span
-              class="w-5 h-5 border-4 border-green-200 border-t-green-700 rounded-full animate-spin"
-            ></span>
             Chargement de la météo...
           </div>
           <p
@@ -340,6 +335,7 @@
               <option>Aromatique</option>
               <option>Arbre fruitier</option>
               <option>Succulente</option>
+              <option>Plante ornementale</option>
             </select>
           </div>
           <div>
@@ -385,7 +381,7 @@
     </main>
 
     <footer class="bg-green-900 text-green-100 text-center py-4 text-sm">
-      © 2026 FloraDesk — Gestion de pépinière
+      &copy; 2026 FloraDesk — Gestion de pépinière
     </footer>
 
     <script type="module" src="./src/js/main.js"></script>

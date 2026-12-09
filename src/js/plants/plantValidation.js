@@ -1,5 +1,5 @@
 import { getPlants, setPlants } from "../Inventory/State.js";
-import { editPlant, renderPlants } from "../ui/plantUI.js";
+import { renderPlants } from "../ui/plantUI.js";
 import { updateDashboard } from "../ui/dashboardUI.js";
 import { plantsGrid } from "../ui/plantUI.js";
 
@@ -69,14 +69,14 @@ formAjouter.addEventListener("submit", (e) => {
     quantityError.classList.add("hidden");
   }
 
-  const isValideImage = urlRegex.test(url.value) || url.value === ""
+  const isValideImage = urlRegex.test(url.value) || url.value === "";
   if (!isValideImage) {
     urlError.classList.remove("hidden");
-    
+
     validation = false;
   } else {
     urlError.classList.add("hidden");
-    console.log("out")
+    console.log("out");
   }
 
   if (!validation) return;
