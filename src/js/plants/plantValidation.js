@@ -76,7 +76,6 @@ formAjouter.addEventListener("submit", (e) => {
     validation = false;
   } else {
     urlError.classList.add("hidden");
-    console.log("out");
   }
 
   if (!validation) return;
@@ -132,11 +131,11 @@ plantsGrid.addEventListener("click", (e) => {
 
   if (!plant) return;
 
-  document.getElementById("plant-name").value = plant.name;
-  document.getElementById("plant-scientific").value = plant.scientificName;
-  document.getElementById("plant-category").value = plant.category;
-  document.getElementById("plant-exposure").value = plant.exposition;
-  document.getElementById("plant-quantity").value = plant.quantity;
-  document.getElementById("plant-price").value = plant.price;
-  document.getElementById("plant-image").value = plant.image;
+  nameInput.value = plant.name;
+  scientificName.value = plant.scientificName;
+  category.value = plant.category;
+  exposition.value = plant.exposition;
+  quantity.value = plant.quantity;
+  price.value = plant.price;
+  url.value = plant.image;
 });
