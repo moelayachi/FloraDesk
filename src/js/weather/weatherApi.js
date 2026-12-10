@@ -1,6 +1,6 @@
 export async function cityApi(cityName) {
   const response = await fetch(
-    `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(cityName)}&count=1&countryCode=MA`,
+    `https://geocoding-api.open-meteo.com/v1/search?name=${cityName}&count=1&countryCode=MA`,
   );
 
   if (!response.ok) {
@@ -35,3 +35,6 @@ export async function weatherByCity(cityName) {
 
   return weather;
 }
+
+
+
